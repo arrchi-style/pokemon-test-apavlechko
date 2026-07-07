@@ -1,6 +1,6 @@
 import { Schema, model, Document } from 'mongoose';
 
-// 1. Інтерфейс для TypeScript, який описує структуру Покемона
+// 1. An interface for TypeScript that describes the structure of Pokémon
 export interface IPokemon extends Document {
   id: number;
   num: string;
@@ -21,7 +21,7 @@ export interface IPokemon extends Document {
   prev_evolution?: { num: string; name: string }[];
 }
 
-// 2. Схема Mongoose для валідації та збереження в MongoDB
+// 2. Mongoose schema for validation and storage in MongoDB
 const PokemonSchema = new Schema<IPokemon>({
   id: { type: Number, required: true, unique: true },
   num: { type: String, required: true },
@@ -52,5 +52,4 @@ const PokemonSchema = new Schema<IPokemon>({
   ],
 });
 
-// 3. Експорт моделі
 export const Pokemon = model<IPokemon>('Pokemon', PokemonSchema);

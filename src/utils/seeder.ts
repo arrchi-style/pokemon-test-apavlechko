@@ -10,7 +10,7 @@ export const seedPokemonData = async (): Promise<void> => {
   try {
     const count = await Pokemon.countDocuments();
     if (count > 0) {
-      console.log('🌱 Database already seeded with Pokémon.');
+      console.log('Database already seeded with Pokémon.');
       return;
     }
 
