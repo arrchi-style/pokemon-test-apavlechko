@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import { config } from './config/env.js';
 import { seedPokemonData } from './utils/seeder.js';
 import battleRoutes from './routes/battleRoutes.js';
+import { errorHandler } from './middlewares/errorHandler.js';
 
 const app = express();
 
@@ -13,6 +14,8 @@ app.get('/health', (req, res) => {
 });
 
 app.use('/api', battleRoutes);
+
+app.use(errorHandler);
 
 const startServer = async () => {
   try {
