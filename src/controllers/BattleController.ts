@@ -12,9 +12,13 @@ export class BattleController {
       const teamA = await Pokemon.find({ id: { $in: teamAIds } });
       const teamB = await Pokemon.find({ id: { $in: teamBIds } });
 
-      // Business logic check (do such Pokemon exist in the database) Перевірка бізнес-логіки (чи існують такі покемони в базі)
-      if (teamA.length === 0 || teamB.length === 0) {
-        throw new AppError('Could not find Pokémon for one or both teams.', 404);
+      // 1. Create sets to get unique IDs from the request
+      const uniqueAIds = new Set(teamAIds);
+      const uniqueBIds = new Set(teamBIds);
+
+      // 2. Strict check: the number of found Pokémon must exactly match the number of unique requested IDs
+      if (teamA.length !== uniqueAIds.size || teamB.length !== uniqueBIds.size) {
+        throw new AppError('One or more provided Pokémon IDs were not found in the database.', 404);
       }
 
       // Running the simulation
